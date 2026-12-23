@@ -22,7 +22,7 @@ function Step({ done, title, children }: { done: boolean; title: string; childre
           done ? "border-primary bg-primary text-background" : "border-border text-muted"
         }`}
       >
-        {done ? "✓" : ""}
+        {done ? "OK" : ""}
       </span>
       <span>
         <span className="font-medium">{title}</span>
@@ -50,8 +50,8 @@ export function DashboardContent() {
         <div>
           <h2 className="text-lg font-semibold">{name ? `Welcome, ${name}` : "Welcome"}</h2>
           <p className="mt-1 max-w-xl text-sm text-muted">
-            Upload a photo of a tobacco leaf and the trained model suggests which of {DISEASE_COUNT} conditions it shows,
-            with a plain-language explanation. It is an estimate, not a professional diagnosis.
+            Upload a photo of a tobacco leaf and the current model suggests which of {DISEASE_COUNT} conditions it shows,
+            with a plain-language explanation. It is a research demo, not a professional diagnosis.
           </p>
         </div>
         <Link href="/diagnosis" className="shrink-0 rounded-md bg-primary px-4 py-2 text-center text-sm font-medium text-background hover:bg-primary-hover">
@@ -72,7 +72,7 @@ export function DashboardContent() {
         )}
         {!expLoading && total === 0 && (
           <p className="mt-3 text-sm text-muted">
-            Experiment figures show &ldquo;No data yet&rdquo; because no federated runs have been imported. They are never filled with placeholders.
+            Experiment figures show &ldquo;No data yet&rdquo; when no federated runs are stored for this account/project. They are never filled with placeholders.
           </p>
         )}
       </section>
@@ -81,7 +81,7 @@ export function DashboardContent() {
         <section aria-labelledby="recent-dx">
           <h2 id="recent-dx" className="mb-3 text-lg font-semibold">Your recent diagnoses</h2>
           {predLoading ? (
-            <p role="status" className="text-sm text-muted">Loading…</p>
+            <p role="status" className="text-sm text-muted">Loading...</p>
           ) : predError ? (
             <p role="alert" className="rounded-md bg-warning-soft p-3 text-sm text-warning">Could not load your diagnoses. Check your connection and Firestore rules.</p>
           ) : predictions.length === 0 ? (
@@ -93,7 +93,7 @@ export function DashboardContent() {
                   <li key={p.id} className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
                     <span className="font-medium">{niceName(p.label)}</span>
                     <span className="text-right text-muted">
-                      {(p.confidence * 100).toFixed(1)}% · {fmtDate(p.createdAt)}
+                      {(p.confidence * 100).toFixed(1)}% | {fmtDate(p.createdAt)}
                     </span>
                   </li>
                 ))}
@@ -110,16 +110,16 @@ export function DashboardContent() {
           <Card>
             <ol className="space-y-4">
               <Step done title="Leaf disease classifier">
-                A trained model is connected to the Diagnosis page.
+                A research-demo model is connected to the Diagnosis page.
               </Step>
               <Step done={predictions.length > 0} title="Try a diagnosis">
                 Upload a leaf photo and read the explanation.
               </Step>
-              <Step done={total > 0} title="Run the federated experiments (A–D)">
+              <Step done={total > 0} title="Run the federated experiments (A-D)">
                 Compare random vs adaptive client selection, with and without Top-k compression.
               </Step>
               <Step done={total > 0} title="Import results and explore analytics">
-                Results appear under FL experiments and Results &amp; analytics.
+                Results appear under FL experiments and Results &amp; analytics for the signed-in account.
               </Step>
             </ol>
           </Card>
@@ -131,13 +131,13 @@ export function DashboardContent() {
       <section aria-labelledby="recent-exp">
         <h2 id="recent-exp" className="mb-3 text-lg font-semibold">Recent experiments</h2>
         {expLoading ? (
-          <p role="status" className="text-sm text-muted">Loading experiments…</p>
+          <p role="status" className="text-sm text-muted">Loading experiments...</p>
         ) : expError ? (
           <p role="alert" className="rounded-md bg-warning-soft p-3 text-sm text-warning">{expError}</p>
         ) : total === 0 ? (
           <EmptyState
             title="No experiments yet"
-            message="Metrics appear here after real experiment results are imported from the Python pipeline."
+            message="Metrics appear here after real experiment results are imported for this signed-in account/project."
           />
         ) : (
           <>
@@ -145,7 +145,7 @@ export function DashboardContent() {
               {experiments.slice(0, 5).map((e) => (
                 <li key={e.id} className="flex items-center justify-between gap-4 px-4 py-3 text-sm">
                   <span className="font-medium">{e.name}</span>
-                  <span className="text-muted">{e.status ?? "status unknown"} · {fmtDate(e.createdAt)}</span>
+                  <span className="text-muted">{e.status ?? "status unknown"} | {fmtDate(e.createdAt)}</span>
                 </li>
               ))}
             </ul>

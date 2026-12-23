@@ -24,7 +24,7 @@ export function RequireAuth({ children }: { children: React.ReactNode }) {
     );
   }
   if (loading || !user) {
-    return <p role="status" className="p-6 text-muted">Checking your session…</p>;
+    return <p role="status" className="p-6 text-muted">Checking your session...</p>;
   }
   return <>{children}</>;
 }

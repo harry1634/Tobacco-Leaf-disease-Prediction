@@ -29,7 +29,7 @@ function Confusion({ exp }: { exp: Experiment }) {
         <caption className="sr-only">Confusion matrix: rows are actual classes, columns are predicted classes</caption>
         <thead>
           <tr>
-            <th className="p-1 text-left font-medium text-muted">Actual ↓ / Predicted →</th>
+            <th className="p-1 text-left font-medium text-muted">Actual / Predicted</th>
             {(classNames.length ? classNames : rows.map((r) => r.actual)).map((c) => (
               <th key={c} scope="col" className="max-w-16 p-1 font-medium text-muted"><span className="block truncate" title={c}>{c.slice(0, 6)}</span></th>
             ))}
@@ -44,7 +44,7 @@ function Confusion({ exp }: { exp: Experiment }) {
                 {r.counts.map((n, j) => {
                   const share = total ? n / total : 0; // colour = share of the row, so rare classes stay visible
                   return (
-                    <td key={j} title={`${r.actual} → ${classNames[j] ?? j}: ${n}`}
+                    <td key={j} title={`${r.actual} -> ${classNames[j] ?? j}: ${n}`}
                       className="h-8 min-w-8 rounded text-center tabular-nums"
                       style={{ background: `color-mix(in srgb, var(--series-1) ${Math.round(share * 85)}%, var(--surface))`, color: share > 0.55 ? "#fff" : "var(--foreground)" }}>
                       {n || ""}
@@ -75,7 +75,7 @@ export function ExperimentDetail({ id }: { id: string }) {
     return () => { cancelled = true; };
   }, [uid, id]);
 
-  if (state.loading) return <p role="status" className="text-muted">Loading experiment…</p>;
+  if (state.loading) return <p role="status" className="text-muted">Loading experiment...</p>;
   if (state.error) return <p role="alert" className="rounded-md bg-warning-soft p-3 text-sm text-warning">{state.error}</p>;
   const exp = state.exp;
   if (!exp) return <EmptyState title="Experiment not found" message="It may have been removed, or it belongs to another account." />;
@@ -84,7 +84,7 @@ export function ExperimentDetail({ id }: { id: string }) {
   const s = exp.summary;
   return (
     <div className="space-y-6">
-      <Link href="/experiments" className="text-sm text-primary underline">← All experiments</Link>
+      <Link href="/experiments" className="text-sm text-primary underline">&larr; All experiments</Link>
       <h1 className="text-2xl font-semibold tracking-tight">{exp.name}</h1>
 
       <Card title="Configuration">

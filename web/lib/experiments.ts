@@ -90,13 +90,13 @@ export async function fetchRounds(uid: string, expId: string): Promise<RoundMetr
 }
 
 // ---- display helpers: null always renders as an em dash, never as 0 ----
-export const fmtPercent = (v: number | null) => (v === null ? "—" : `${(v * 100).toFixed(1)}%`);
-export const fmtScore = (v: number | null) => (v === null ? "—" : v.toFixed(3));
-export const fmtDate = (d: Date | null) => (d ? d.toLocaleDateString() : "—");
-export const fmtText = (v: string | number | null) => (v === null ? "—" : String(v));
+export const fmtPercent = (v: number | null) => (v === null ? "-" : `${(v * 100).toFixed(1)}%`);
+export const fmtScore = (v: number | null) => (v === null ? "-" : v.toFixed(3));
+export const fmtDate = (d: Date | null) => (d ? d.toLocaleDateString() : "-");
+export const fmtText = (v: string | number | null) => (v === null ? "-" : String(v));
 
 export function fmtBytes(v: number | null): string {
-  if (v === null) return "—";
+  if (v === null) return "-";
   const units = ["B", "KB", "MB", "GB", "TB"];
   let n = v;
   let i = 0;

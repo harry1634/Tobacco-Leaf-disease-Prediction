@@ -44,7 +44,7 @@ export function BarChartGrouped({ title, note, series, rows, format, domain }: P
               <Tooltip
                 cursor={{ fill: "var(--primary-soft)", opacity: 0.5 }}
                 contentStyle={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 6, fontSize: 13 }}
-                formatter={(v, name) => [typeof v === "number" ? format(v) : "—", name]}
+                formatter={(v, name) => [typeof v === "number" ? format(v) : "-", name]}
               />
               {series.length > 1 && <Legend wrapperStyle={{ fontSize: 13 }} />}
               {series.map((s) => (
@@ -58,7 +58,7 @@ export function BarChartGrouped({ title, note, series, rows, format, domain }: P
       table={
         <DataTable
           columns={["", ...series.map((s) => s.label)]}
-          rows={rows.map((r) => [r.name, ...series.map((s) => (typeof r[s.key] === "number" ? format(r[s.key] as number) : "—"))])}
+          rows={rows.map((r) => [r.name, ...series.map((s) => (typeof r[s.key] === "number" ? format(r[s.key] as number) : "-"))])}
         />
       }
     />

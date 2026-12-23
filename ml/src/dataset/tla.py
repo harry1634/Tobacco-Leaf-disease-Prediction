@@ -30,8 +30,9 @@ def image_kind(file_name: str) -> str:
 
 
 def _build_cache(img_size: int, path: Path) -> None:
-    from datasets import load_dataset  # imported lazily: only needed the first time
+    from importlib import import_module
 
+    load_dataset = getattr(import_module("datasets"), "load_dataset")
     ds = load_dataset(HF_NAME, cache_dir=str(RAW_DIR))
     class_names = ds["train"].features["label"].names
     xs, ys, splits, kinds, files = [], [], [], [], []
@@ -42,7 +43,7 @@ def _build_cache(img_size: int, path: Path) -> None:
             kinds.append(image_kind(files[-1]))
             splits.append("val" if split == "validation" else split)
             ys.append(ex["label"])
-            arr = np.asarray(img.convert("RGB").resize((img_size, img_size), Image.BILINEAR), dtype=np.uint8)
+            arr = np.asarray(img.convert("RGB").resize((img_size, img_size), Image.Resampling.BILINEAR), dtype=np.uint8)
             xs.append(arr.transpose(2, 0, 1))  # HWC -> CHW
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(

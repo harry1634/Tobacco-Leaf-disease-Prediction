@@ -11,7 +11,7 @@ const columns = ["Name", "Clients", "Rounds", "Selection", "Compression", "Distr
 export function ExperimentsTable() {
   const { experiments, loading, error } = useExperiments();
 
-  if (loading) return <p role="status" className="text-muted">Loading experiments…</p>;
+  if (loading) return <p role="status" className="text-muted">Loading experiments...</p>;
   if (error) return <p role="alert" className="rounded-md bg-warning-soft p-3 text-sm text-warning">{error}</p>;
   if (experiments.length === 0) {
     return (
@@ -47,7 +47,7 @@ export function ExperimentsTable() {
                 <td className="px-4 py-2">{fmtText(e.config.numClients)}</td>
                 <td className="px-4 py-2">{fmtText(e.config.rounds)}</td>
                 <td className="px-4 py-2">{fmtText(e.config.selectionStrategy)}</td>
-                <td className="px-4 py-2">{e.config.compression === null ? "—" : `${e.config.compression}${topk}`}</td>
+                <td className="px-4 py-2">{e.config.compression === null ? "-" : `${e.config.compression}${topk}`}</td>
                 <td className="px-4 py-2">{fmtText(e.config.distribution)}</td>
                 <td className="px-4 py-2">{fmtText(e.config.model)}</td>
                 <td className="px-4 py-2">{fmtDate(e.createdAt)}</td>

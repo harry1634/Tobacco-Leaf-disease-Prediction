@@ -46,7 +46,7 @@ export function LineChartMulti({ title, note, series, rows, xLabel, format, doma
               <Tooltip
                 contentStyle={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 6, fontSize: 13 }}
                 labelFormatter={(x) => `${xLabel} ${x}`}
-                formatter={(v, name) => [typeof v === "number" ? format(v) : "—", name]}
+                formatter={(v, name) => [typeof v === "number" ? format(v) : "-", name]}
               />
               <Legend wrapperStyle={{ fontSize: 13 }} />
               {series.map((s) => (
@@ -61,7 +61,7 @@ export function LineChartMulti({ title, note, series, rows, xLabel, format, doma
       table={
         <DataTable
           columns={[xLabel, ...series.map((s) => s.label)]}
-          rows={rows.map((r) => [r.x, ...series.map((s) => (typeof r[s.key] === "number" ? format(r[s.key] as number) : "—"))])}
+          rows={rows.map((r) => [r.x, ...series.map((s) => (typeof r[s.key] === "number" ? format(r[s.key] as number) : "-"))])}
         />
       }
     />

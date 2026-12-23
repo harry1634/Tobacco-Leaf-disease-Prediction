@@ -106,7 +106,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
 
         <button type="submit" disabled={submitting || !configured}
           className="w-full rounded-md bg-primary px-3 py-2 text-sm font-medium text-background hover:bg-primary-hover disabled:opacity-60">
-          {submitting ? "Please wait…" : isLogin ? "Log in" : "Register"}
+          {submitting ? "Please wait..." : isLogin ? "Log in" : "Register"}
         </button>
       </form>
 

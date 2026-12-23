@@ -79,6 +79,10 @@ export function DiagnosisPanel() {
       <section className="rounded-lg border border-border bg-surface p-5" aria-labelledby="up">
         <h2 id="up" className="font-medium">1. Choose a leaf image</h2>
         <p className="mt-1 text-sm text-muted">JPEG, PNG or WebP, up to 15 MB (large photos are shrunk before sending). The image stays in your browser and is not uploaded unless a model service is connected.</p>
+        <div className="mt-3 rounded-md bg-warning-soft p-3 text-sm text-warning" role="note">
+          <p className="font-medium">Research demo - not for real crop decisions.</p>
+          <p className="mt-1">This model learned from a limited 16-class tobacco-leaf research dataset. It can be confidently wrong on real field photos, other cameras/lighting, or leaves outside those 16 classes. The deployed model was trained on all available photos, so it has no independent held-out score. Confirm with a local agronomist or lab before acting.</p>
+        </div>
         <label htmlFor="leaf" className="mt-4 block text-sm font-medium">Tobacco leaf image</label>
         <input id="leaf" type="file" accept={ALLOWED_TYPES.join(",")} onChange={onPick}
           aria-describedby={fileError ? "leaf-err" : undefined} aria-invalid={Boolean(fileError)}
@@ -101,21 +105,21 @@ export function DiagnosisPanel() {
 
         <button type="button" onClick={onDiagnose} disabled={!file || !connected || status === "running"}
           className="mt-4 rounded-md bg-primary px-4 py-2 text-sm font-medium text-background hover:bg-primary-hover disabled:opacity-50">
-          {status === "running" ? "Analysing…" : "Diagnose"}
+          {status === "running" ? "Analyzing..." : "Diagnose"}
         </button>
-        {!connected && <p className="mt-2 text-sm text-muted">The Diagnose button is disabled because no model is connected yet.</p>}
+        {!connected && <p className="mt-2 text-sm text-muted">The Diagnose button is disabled because the model service is not connected.</p>}
       </section>
 
       <section className="rounded-lg border border-border bg-surface p-5" aria-labelledby="res" aria-live="polite">
         <h2 id="res" className="font-medium">2. Result</h2>
         {!connected && (
           <div className="mt-3 rounded-md bg-warning-soft p-4 text-sm text-warning">
-            <p className="font-medium">Placeholder: no trained model is connected.</p>
-            <p className="mt-1">Predictions only appear here once a real trained model service is connected. Nothing on this page is simulated.</p>
+            <p className="font-medium">Model service not connected.</p>
+            <p className="mt-1">Set <code className="font-mono">NEXT_PUBLIC_INFERENCE_URL</code> (or use the deployed API route) to enable diagnosis. This page does not show simulated predictions.</p>
           </div>
         )}
         {connected && status === "idle" && <p className="mt-3 text-sm text-muted">Choose an image and press Diagnose.</p>}
-        {status === "running" && <p role="status" className="mt-3 text-sm text-muted">Waiting for the model…</p>}
+        {status === "running" && <p role="status" className="mt-3 text-sm text-muted">Waiting for the model...</p>}
         {status === "error" && <p role="alert" className="mt-3 rounded-md bg-warning-soft p-3 text-sm text-warning">{runError}</p>}
         {status === "done" && result && (
           <div className="mt-3 space-y-3">
@@ -166,8 +170,9 @@ export function DiagnosisPanel() {
               </dl>
             )}
             <p className="text-sm text-muted">
-              This is a model estimate, not a professional diagnosis. Photos taken with different cameras or lighting than the
-              training data may be less reliable.{result.modelVersion ? ` Model: ${result.modelVersion}.` : ""}
+              Research estimate only - not a professional diagnosis. This model only knows 16 tobacco-leaf classes and can be wrong,
+              especially on real field photos or unfamiliar cameras/lighting. Confirm with a local agronomist or lab before acting.
+              {result.modelVersion ? ` Model: ${result.modelVersion}.` : ""}
             </p>
             <details className="rounded-md border border-border p-3 text-sm">
               <summary className="cursor-pointer font-medium">Why might another AI tool name a different disease?</summary>

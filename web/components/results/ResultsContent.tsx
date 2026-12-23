@@ -41,7 +41,7 @@ export function ResultsContent() {
   const all = useMemo(() => [...items].sort((a, b) => a.name.localeCompare(b.name)).slice(0, MAX_SERIES), [items]);
   const [hidden, setHidden] = useState<Set<string>>(new Set());
 
-  if (loading) return <p role="status" className="text-muted">Loading results…</p>;
+  if (loading) return <p role="status" className="text-muted">Loading results...</p>;
   if (error) return <p role="alert" className="rounded-md bg-warning-soft p-3 text-sm text-warning">{error}</p>;
   if (all.length === 0) {
     return (
@@ -141,7 +141,7 @@ export function ResultsContent() {
                 <tr key={e.id}>
                   <th scope="row" className="px-3 py-1.5 font-medium">{e.name}</th>
                   <td className="px-3 py-1.5">{fmtText(e.config.selectionStrategy)}</td>
-                  <td className="px-3 py-1.5">{e.config.compression === null ? "—" : e.config.topkRatio === null ? e.config.compression : `${e.config.compression} (k=${e.config.topkRatio})`}</td>
+                  <td className="px-3 py-1.5">{e.config.compression === null ? "-" : e.config.topkRatio === null ? e.config.compression : `${e.config.compression} (k=${e.config.topkRatio})`}</td>
                   <td className="px-3 py-1.5">{fmtPercent(e.summary.accuracy)}</td>
                   <td className="px-3 py-1.5">{fmtScore(e.summary.macroF1)}</td>
                   <td className="px-3 py-1.5">{fmtText(e.summary.roundsToConvergence)}</td>
@@ -152,7 +152,7 @@ export function ResultsContent() {
             </tbody>
           </table>
         </div>
-        <p className="mt-3 text-sm text-muted">&ldquo;—&rdquo; means the value was not recorded; it is not zero.</p>
+        <p className="mt-3 text-sm text-muted">&ldquo;-&rdquo; means the value was not recorded; it is not zero.</p>
       </section>
     </div>
   );

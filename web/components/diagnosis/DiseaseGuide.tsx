@@ -14,7 +14,7 @@ export function DiseaseGuide() {
           <li key={key} className="rounded-lg border border-border bg-surface p-4 text-sm">
             <p className="font-medium">{d.name}</p>
             <p className="text-xs text-muted">
-              {d.cause}{d.agent ? ` · ${d.agent}` : ""} · model label: {key}
+              {d.cause}{d.agent ? ` - ${d.agent}` : ""} - model label: {key}
             </p>
             <p className="mt-2">{d.summary}</p>
             <p className="mt-1 text-muted">{d.signs}</p>

@@ -11,10 +11,17 @@ const experiments = [
   ["D", "FedAvg + both", "Score-based client sampling, sparse Top-k updates"],
 ];
 
+const flResults = [
+  ["A", "Random", "None", "81.9%", "0.724", "729.1 MB", "1,458.2 MB"],
+  ["B", "Adaptive", "None", "84.8%", "0.688", "729.1 MB", "1,458.2 MB"],
+  ["C", "Random", "Top-k 10%", "80.4%", "0.717", "154.6 MB", "883.7 MB"],
+  ["D", "Adaptive", "Top-k 10%", "81.9%", "0.663", "154.6 MB", "883.7 MB"],
+];
+
 export default function AboutPage() {
   return (
     <>
-      <PageHeader title="Project information" description="What this project studies, and how the experiments are run and measured." />
+      <PageHeader title="Project information" description="What this project studies, how it was evaluated, and what the measured results show." />
       <div className="max-w-4xl space-y-5">
         <Card title="Problem statement">
           <p className="text-sm leading-6">
@@ -33,6 +40,31 @@ export default function AboutPage() {
             <li>Add adaptive client selection and Top-k update compression, alone and together.</li>
             <li>Compare all four set-ups on accuracy, macro-F1, convergence speed and bytes transmitted.</li>
           </ul>
+        </Card>
+
+        <Card title="Measured results (honest)">
+          <p className="text-sm leading-6">
+            <span className="font-medium">Centralised baseline (held-out recipe):</span> MobileNetV2, 224 px, 30 epochs, same recipe as the deployed model, evaluated once on a fixed real-photo test split (138 photos). Result: 84.1% accuracy, macro-F1 0.729, macro precision 0.732, macro recall 0.756. This is a recipe estimate, not a large-scale field benchmark.
+          </p>
+          <p className="mt-3 text-sm leading-6">
+            <span className="font-medium">Deployed diagnosis model:</span> retrained with the same recipe on all 1,398 real photos (train + validation + test) for 30 epochs (last epoch kept). Because no photos were left unseen, the deployed model has no independent held-out score. The 84.1% / 0.729 figure above is the best available estimate for this recipe.
+          </p>
+          <p className="mt-3 text-sm leading-6">
+            <span className="font-medium">Federated A-D (single seed, s42):</span> 20 rounds, 8 simulated clients, 4 selected per round, real TLA images only (1,122 train). Results below are from one run each; differences near the baseline can be noise on a 138-photo test set.
+          </p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full min-w-[32rem] text-left text-sm">
+              <thead className="text-muted"><tr><th className="py-1 pr-3 font-medium">Exp</th><th className="py-1 pr-3 font-medium">Selection</th><th className="py-1 pr-3 font-medium">Compression</th><th className="py-1 pr-3 font-medium">Test acc.</th><th className="py-1 pr-3 font-medium">Macro-F1</th><th className="py-1 pr-3 font-medium">Uplink</th><th className="py-1 font-medium">Total</th></tr></thead>
+              <tbody className="divide-y divide-border">
+                {flResults.map(([id, sel, comp, acc, f1, up, total]) => (
+                  <tr key={id}><td className="py-1.5 pr-3 font-medium">{id}</td><td className="py-1.5 pr-3">{sel}</td><td className="py-1.5 pr-3">{comp}</td><td className="py-1.5 pr-3">{acc}</td><td className="py-1.5 pr-3">{f1}</td><td className="py-1.5 pr-3">{up}</td><td className="py-1.5">{total}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-sm leading-6 text-muted">
+            Observed in this single seed: Top-k cut uplink by about 79% (729.1 MB to 154.6 MB) and total communication by about 39% (1,458.2 MB to 883.7 MB). Accuracy/F1 differences across A-D are within likely noise for this small test set. Adaptive selection showed no consistent benefit. This is evidence, not proof; multiple seeds are still needed.
+          </p>
         </Card>
 
         <Card title="Federated-learning workflow (one round)">
@@ -90,9 +122,11 @@ export default function AboutPage() {
 
         <Card title="Limitations">
           <ul className="list-disc space-y-1 pl-5 text-sm leading-6">
-            <li>The dataset is small. Four classes have 1 validation and 1 test image, so their individual scores are unreliable.</li>
+            <li>The dataset is small (138 test photos). Four classes have 1 validation and 1 test image, so their individual scores are unreliable.</li>
+            <li>The deployed diagnosis model has no independent held-out score because it was trained on all available photos. The reported 84.1% / 0.729 is a held-out estimate for the same recipe, not a direct measurement of the deployed file.</li>
+            <li>Federated results are single-seed only (s42). They show communication savings from Top-k, but are not statistical proof; more seeds are needed.</li>
             <li>Clients are simulated on one machine, so timing and network effects are not measured; only bytes are.</li>
-            <li>The diagnosis page is not a medical or agronomic authority; predictions are model estimates.</li>
+            <li>The diagnosis page is a research demo, not a medical or agronomic authority. Three informal checks on outside photos were wrong; real-field photos may be misclassified with high confidence.</li>
           </ul>
         </Card>
       </div>

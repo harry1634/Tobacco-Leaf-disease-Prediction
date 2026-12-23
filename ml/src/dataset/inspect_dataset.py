@@ -6,7 +6,12 @@ Nothing here is assumed: class names, splits and counts all come from the data.
 from collections import Counter
 from pathlib import Path
 
-from datasets import load_dataset
+try:
+    from datasets import load_dataset  # type: ignore[import-not-found]
+except ImportError as exc:
+    raise ImportError(
+        "The 'datasets' package is required. Install it with: pip install datasets"
+    ) from exc
 
 CACHE_DIR = Path(__file__).resolve().parents[2] / "data" / "raw"
 

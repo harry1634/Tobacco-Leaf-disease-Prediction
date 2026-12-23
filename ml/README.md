@@ -15,7 +15,7 @@ The first run downloads the dataset (about 50 MB) from Hugging Face into `data/r
 ## Dataset
 Tobacco Leaf Abnormality (TLA), 16 classes, from `TamAko783/TPDD_Honglin_CLS` on Hugging Face. It is a re-split of the TPDD/TLA data by Lin et al. (Macao Polytechnic University). The source repository states no explicit licence, so use it for academic work only, **cite the original papers**, and do not redistribute the images.
 
-Inspect it yourself: `python src/dataset/inspect_dataset.py` (splits, classes) and `python src/dataset/audit_dataset.py` (real vs synthetic counts, duplicate checks).
+Inspect it yourself: `python src/dataset/inspect_dataset.py` (splits, classes), `python src/dataset/audit_dataset.py` (real vs synthetic counts, duplicate checks), and `python src/dataset/create_gallery.py` (all images in an offline, filterable HTML gallery at `data/dataset-gallery.html`). The gallery embeds resized previews for local viewing; do not redistribute it or the images.
 
 Rules applied in code (`src/dataset/tla.py`):
 - Only real photographs are used. Files with `_paste` or `_aug` in the name are synthetic and excluded; the loader asserts none appear outside the train split.

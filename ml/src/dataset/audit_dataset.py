@@ -9,8 +9,17 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import pandas as pd
-from datasets import load_dataset
 from PIL import Image
+
+try:
+    from importlib import import_module
+
+    load_dataset = import_module("datasets").load_dataset
+except (ImportError, AttributeError) as exc:
+    raise ImportError(
+        "The 'datasets' package is required. Install it in the active environment with "
+        "'python -m pip install datasets'."
+    ) from exc
 
 CACHE_DIR = Path(__file__).resolve().parents[2] / "data" / "raw"
 ds = load_dataset("TamAko783/TPDD_Honglin_CLS", cache_dir=str(CACHE_DIR))

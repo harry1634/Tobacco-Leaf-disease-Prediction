@@ -31,11 +31,13 @@ python -m pytest tests -q
 - **The four federated experiments (A to D) were run once each** on Colab CPU (seed 42, 20 rounds, 8 simulated clients), with `ml/colab/federated_on_colab.ipynb`. Results (small `result.json` files, no model weights) are in `ml/outputs/*-full-s42/` and summarised in the author's private project report. In these single runs Top-k compression cut the upload by about 79% (729 MB to 155 MB) and total traffic by about 39%, with accuracy differences within the noise of the 138-photo test set (A 81.9%, B 84.8%, C 80.4%, D 81.9%); adaptive selection showed no consistent benefit. One seed only, so these are indications, not proof. Top-k compresses only the learned weights; BatchNorm statistics are sent in full (an earlier version that compressed them broke experiment C).
 - **Confidence handling.** Each photo is shown to the model four ways and the answers are averaged, then rescaled by a calibration temperature fitted on validation photos (see `docs/deployment.md`). On the 138 test photos this raised accuracy from 82.6% to 88.4% for the tuned model and made the confidence shown match the accuracy; the page also labels confidence as High / Moderate / Low / Very low and explains why another tool may disagree. These numbers could not be re-measured for the deployed model, which was trained on all photos.
 - A prediction service (`ml/src/serve/app.py`, FastAPI) and a diagnosis page with plain-language disease explanations. It works locally; it has not been tested on photos from other sources, and three informal checks on such photos were all wrong.
+- **Federated A-D (single-seed) results can be imported into Firestore** via `ml/src/export/import_to_firestore.py` (service account credentials must stay local). The deployed dashboard shows them only for the matching Firebase project/account.
 
-**Not done yet**
-- **The federated results are not yet imported into Firebase**, so the Dashboard, FL experiments and Results pages are still empty. Extra random seeds (needed to support any claim about the two methods) have not been run. No numbers have been invented.
-- The hosted prediction function (ONNX model, `web/api/predict.py`) is prepared for Vercel but its behaviour on Vercel was not verified in this report.
+**Not done yet / limitations**
+- Extra random seeds for A-D (needed to support any claim about the adaptive/compression method beyond this run) have not been run. No numbers have been invented.
+- The hosted prediction function (ONNX model, `web/api/predict.py`) is deployed; Vercel `/api/predict` health and a direct POST image smoke test returned valid predictions. Full browser end-to-end diagnosis flow on the deployed site was not fully verified in this pass.
 - Deployment to Vercel is described in `docs/deployment.md`. On the Colab GPU image used, the federated client processes crashed in PyTorch's CUDA dropout step, so the experiments ran on CPU (`--cpu`); the GPU path is unverified.
+- The deployed diagnosis model has no independent held-out score (trained on all real photos); outside-photo behavior is not validated.
 
 A full write-up with results, limitations and remaining work is kept privately by the author (it is not stored in this repository).
 

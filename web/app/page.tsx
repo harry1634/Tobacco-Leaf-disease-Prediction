@@ -4,7 +4,7 @@ import { Card } from "@/components/ui/Card";
 import { DISEASES, niceName } from "@/lib/diseases";
 
 const features = [
-  ["Disease diagnosis", "Upload a tobacco leaf image and get the predicted condition, its confidence and a plain-language explanation from the trained model."],
+  ["Disease diagnosis", "Upload a tobacco leaf image and get a predicted condition, confidence and a plain-language explanation (research demo)."],
   ["Federated experiments", "Compare FedAvg, adaptive client selection, Top-k compression, and the combined approach under identical conditions."],
   ["Results analytics", "Accuracy, loss, macro-F1, communication cost and client participation, drawn only from real imported runs."],
   ["Transparent method", "Every selection rule, compression setting and accounting choice is documented on the project page."],
@@ -151,7 +151,7 @@ export default function LandingPage() {
                 <li>Leaf diagnosis with a trained MobileNetV2 classifier.</li>
                 <li>Baseline accuracy of 84.1% (macro-F1 0.729) on 138 photos the earlier model had never seen, give or take about 6 points.</li>
                 <li>Accounts, private per-user data and tested security rules.</li>
-                <li>All four federated experiments have been run once each. Top-k compression cut the data clients upload by about 79% with no clear change in accuracy, while adaptive client selection showed no consistent benefit. These are single runs, so they are indications, not proof.</li>
+                <li>Four federated experiments (A-D) were run once each (seed 42). Top-k compression cut upload data by about 79% with similar accuracy; adaptive selection showed no consistent gain and needs more seeds.</li>
               </ul>
             </Card>
             <Card title="Still to come">
