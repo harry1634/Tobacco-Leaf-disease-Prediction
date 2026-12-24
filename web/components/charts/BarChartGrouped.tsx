@@ -46,7 +46,7 @@ export function BarChartGrouped({ title, note, series, rows, format, domain }: P
                 contentStyle={{ background: "var(--surface)", border: "1px solid var(--border)", borderRadius: 6, fontSize: 13 }}
                 formatter={(v, name) => [typeof v === "number" ? format(v) : "—", name]}
               />
-              {series.length > 1 && <Legend wrapperStyle={{ fontSize: 13 }} />}
+              {series.length > 1 && <Legend verticalAlign="top" align="center" wrapperStyle={{ fontSize: 13, paddingBottom: 12 }} />}
               {series.map((s) => (
                 <Bar key={s.key} dataKey={s.key} name={s.label} fill={s.color} maxBarSize={28}
                   radius={[4, 4, 0, 0]} stroke="var(--surface)" strokeWidth={0} isAnimationActive={false} />

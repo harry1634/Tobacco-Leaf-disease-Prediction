@@ -48,7 +48,7 @@ export function LineChartMulti({ title, note, series, rows, xLabel, format, doma
                 labelFormatter={(x) => `${xLabel} ${x}`}
                 formatter={(v, name) => [typeof v === "number" ? format(v) : "—", name]}
               />
-              <Legend wrapperStyle={{ fontSize: 13 }} />
+              <Legend verticalAlign="top" align="center" wrapperStyle={{ fontSize: 13, paddingBottom: 12 }} />
               {series.map((s) => (
                 <Line key={s.key} type="monotone" dataKey={s.key} name={s.label} stroke={s.color}
                   strokeWidth={2} dot={rows.length <= 12 ? { r: 3, strokeWidth: 2, stroke: "var(--surface)" } : false}
