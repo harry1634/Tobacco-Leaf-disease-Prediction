@@ -6,13 +6,15 @@
 
 export type Contributor = {
   name: string; // member's name as it should appear
-  images: number; // number of images assigned to this member
+  images: number; // baseline number of images for this member
   role?: string; // optional: e.g. "Model training", "Web app"
+  email?: string; // login email; when this person contributes, their live count adds to this row
 };
 
-// Team split of the 1,398 images (372 + 350 + 341 + 335 = 1398).
+// Baseline split of the 1,398 images (372 + 350 + 341 + 335 = 1398). The dashboard adds each member's
+// live contributions on top, matched by email. Add the other members' emails so their logins map here.
 export const CONTRIBUTORS: Contributor[] = [
-  { name: "Daggu Rohith Subrahmanya Sai", images: 372, role: "Data collection & model training" },
+  { name: "Daggu Rohith Subrahmanya Sai", images: 372, role: "Data collection & model training", email: "rohithdaggu08@gmail.com" },
   { name: "Chaganti Dhanesh Kumar", images: 350, role: "Data collection & federated experiments" },
   { name: "Chintapalli Prem Teja", images: 341, role: "Data collection & web dashboard" },
   { name: "Murala Neethi Surya", images: 335, role: "Data collection & deployment" },
