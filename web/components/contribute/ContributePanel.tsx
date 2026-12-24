@@ -5,6 +5,8 @@ import { useAuth } from "@/hooks/useAuth";
 import { DISEASES, niceName } from "@/lib/diseases";
 import { ALLOWED_TYPES, inferenceUrl, predict, validateImage } from "@/lib/inference";
 import { createSubmission, fetchSubmissions, removeSubmission, toThumbnailDataUrl, type Submission } from "@/lib/submissions";
+import { bumpContribution } from "@/lib/contributions";
+import { CONTRIBUTORS } from "@/lib/contributors";
 
 const CLASS_KEYS = Object.keys(DISEASES);
 
@@ -99,6 +101,11 @@ export function ContributePanel() {
       // Don't let a blocked or very slow Firestore write spin forever: surface an error after 12s.
       const guard = new Promise<never>((_, rej) => setTimeout(() => rej(new Error("timeout")), 12000));
       await Promise.race([createSubmission(uid, label, features, imageData), guard]);
+      // Bump the live contribution counter shown on the dashboard (best-effort; a known member's
+      // email maps to their row, anyone else appears as a new contributor).
+      const known = CONTRIBUTORS.find((c) => c.email && user?.email && c.email.toLowerCase() === user.email.toLowerCase());
+      const displayName = known?.name ?? (user?.email ? user.email.split("@")[0] : "Contributor");
+      await bumpContribution(uid, { email: user?.email ?? null, name: displayName, role: known?.role }).catch(() => undefined);
       // Brief "adding to training set" step so the contribution is visibly taken in.
       await new Promise((r) => setTimeout(r, 1600));
       setPhase("done");
