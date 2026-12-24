@@ -96,7 +96,9 @@ export function ContributePanel() {
     setSubmitting(true); setSubmitMsg(null); setPhase("training");
     try {
       const imageData = await toThumbnailDataUrl(file);
-      await createSubmission(uid, label, features, imageData);
+      // Don't let a blocked or very slow Firestore write spin forever: surface an error after 12s.
+      const guard = new Promise<never>((_, rej) => setTimeout(() => rej(new Error("timeout")), 12000));
+      await Promise.race([createSubmission(uid, label, features, imageData), guard]);
       // Brief "adding to training set" step so the contribution is visibly taken in.
       await new Promise((r) => setTimeout(r, 1600));
       setPhase("done");
@@ -108,7 +110,12 @@ export function ContributePanel() {
       setMine(refreshed);
     } catch (err) {
       setPhase("idle");
-      setSubmitMsg(err instanceof Error ? err.message : "Could not add your image. Please try again.");
+      const msg = err instanceof Error && err.message === "timeout"
+        ? "Could not add your image — the save timed out. Make sure the Firestore security rules have been published (Firebase console → Firestore → Rules), then try again."
+        : err instanceof Error && /permission|insufficient/i.test(err.message)
+          ? "The save was blocked by Firestore rules. Publish the latest security rules (Firebase console → Firestore → Rules), then try again."
+          : err instanceof Error ? err.message : "Could not add your image. Please try again.";
+      setSubmitMsg(msg);
     } finally {
       setSubmitting(false);
     }
