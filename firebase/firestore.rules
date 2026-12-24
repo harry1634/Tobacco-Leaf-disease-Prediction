@@ -75,6 +75,20 @@ service cloud.firestore {
       }
     }
 
+    // Live contribution tally shown on the dashboard. One document per user (keyed by uid), holding
+    // a display name and a running count. Any signed-in user may read the whole board; each user may
+    // write only their own document. This counter is for display and does not change the dataset.
+    match /contributions/{uid} {
+      allow read: if signedIn();
+      allow write: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['email', 'name', 'role', 'added'])
+        && request.resource.data.added is int
+        && request.resource.data.added >= 0
+        && (!('name' in request.resource.data) || request.resource.data.name is string)
+        && (!('email' in request.resource.data) || request.resource.data.email is string)
+        && (!('role' in request.resource.data) || request.resource.data.role is string);
+    }
+
     // Everything else is denied by default.
     match /{document=**} {
       allow read, write: if false;

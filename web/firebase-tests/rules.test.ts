@@ -118,6 +118,20 @@ describe("submissions", () => {
   });
 });
 
+describe("contributions (shared tally)", () => {
+  test("any signed-in user can read the board; owner can write own, others cannot", async () => {
+    await assertSucceeds(setDoc(doc(alice(), "contributions/alice"), { email: "a@x.com", name: "Alice", added: 1 }));
+    await assertSucceeds(getDoc(doc(bob(), "contributions/alice"))); // board is readable by any signed-in user
+    await assertFails(getDoc(doc(anon(), "contributions/alice"))); // but not signed out
+    await assertFails(setDoc(doc(bob(), "contributions/alice"), { name: "Hacked", added: 999 })); // not your doc
+  });
+  test("rejects extra fields and non-integer counts", async () => {
+    await assertFails(setDoc(doc(alice(), "contributions/alice"), { name: "Alice", added: 1, extra: true }));
+    await assertFails(setDoc(doc(alice(), "contributions/alice"), { name: "Alice", added: 1.5 }));
+    await assertFails(setDoc(doc(alice(), "contributions/alice"), { name: "Alice", added: -1 }));
+  });
+});
+
 describe("default deny", () => {
   test("unknown paths are blocked, even for signed-in users", async () => {
     await assertFails(setDoc(doc(alice(), "other/doc"), { a: 1 }));
